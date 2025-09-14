@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rian Strategic Vision</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: #666;
+            font-size: 14px;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 5em;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #fff 0%, #9333ea 50%, #ec4899 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s linear infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        h2 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        
+        h3 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #9333ea;
+        }
+        
+        .subtitle {
+            font-size: 1.8em;
+            color: #888;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .highlight-text {
+            font-size: 1.5em;
+            line-height: 1.8;
+            color: #ccc;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .metric-card {
+            background: rgba(147, 51, 234, 0.1);
+            border: 2px solid rgba(147, 51, 234, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .metric-number {
+            font-size: 4em;
+            font-weight: 900;
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 1.3em;
+            color: #aaa;
+        }
+        
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+        
+        .client-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.4em;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tier-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .tier-card {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(236, 72, 153, 0.2));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+        }
+        
+        .tier-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        
+        .tier-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .tier-points {
+            list-style: none;
+            color: #aaa;
+            font-size: 1.1em;
+            line-height: 2;
+        }
+        
+        .tier-points li::before {
+            content: '→ ';
+            color: #9333ea;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            gap: 30px;
+        }
+        
+        .timeline-dot {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            flex: 1;
+            text-align: left;
+        }
+        
+        .timeline-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #9333ea;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-desc {
+            color: #aaa;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        
+        .allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .allocation-card {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .allocation-percentage {
+            font-size: 4em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .allocation-label {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .allocation-desc {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 20px;
+            border-bottom: 2px solid rgba(147, 51, 234, 0.3);
+            font-size: 1.3em;
+            color: #9333ea;
+        }
+        
+        td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2em;
+        }
+        
+        .margin-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        
+        .margin-low { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .margin-medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .margin-high { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        
+        .bullet-list {
+            text-align: left;
+            max-width: 900px;
+            margin: 40px auto;
+            font-size: 1.4em;
+            line-height: 2;
+            color: #ccc;
+        }
+        
+        .bullet-list li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .bullet-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #9333ea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            background: rgba(147, 51, 234, 0.2);
+            border: 2px solid #9333ea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #9333ea;
+            transform: scale(1.05);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #9333ea, #ec4899);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 2em;
+            font-weight: 900;
+            color: #fff;
+            z-index: 10;
+        }
+        
+        @media print {
+            .slide {
+                page-break-after: always;
+                height: 100vh;
+            }
+            .navigation, .progress-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h1>RIAN</h1>
+                <p class="subtitle">AI that speaks the World's Language</p>
+                <div style="margin-top: 60px;">
+                    <p class="highlight-text">
+                        Strategic Vision & Execution Plan
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">1 / 15</div>
+        </div>
+
+        <!-- Slide 2: Vision -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Our Vision</h2>
+                <div style="background: rgba(147, 51, 234, 0.1); border: 2px solid rgba(147, 51, 234, 0.3); border-radius: 30px; padding: 60px; backdrop-filter: blur(10px);">
+                    <p style="font-size: 2em; line-height: 1.6;">
+                        To dub <span style="font-size: 2em; font-weight: 900; color: #9333ea;">100,000</span> minutes<br>
+                        of content every single day
+                    </p>
+                    <p style="font-size: 1.5em; color: #aaa; margin-top: 30px;">
+                        Making every story accessible to every person in their own language
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">2 / 15</div>
+        </div>
+
+        <!-- Slide 3: Market Opportunity -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>The Opportunity</h2>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-number">3-5x</div>
+                        <div class="metric-label">Revenue Returns on Dubbed Content</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">400M</div>
+                        <div class="metric-label">New Internet Users in Regional Languages</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">10x</div>
+                        <div class="metric-label">Views: Dubbed vs Subtitled</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">85%</div>
+                        <div class="metric-label">YoY Growth in Regional Content</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 15</div>
+        </div>
+
+        <!-- Slide 4: AI + Human Model -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>AI + Human Hybrid Model</h2>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-number">30+</div>
+                        <div class="metric-label">AI Dubbing Languages</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">60+</div>
+                        <div class="metric-label">Supported Languages</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">97%</div>
+                        <div class="metric-label">Linguistic Accuracy</div>
+                    </div>
+                </div>
+                <ul class="bullet-list" style="margin-top: 40px;">
+                    <li>Neural voice synthesis</li>
+                    <li>AI-powered lip-sync & match</li>
+                    <li>Emotion-aware dubbing</li>
+                    <li>Multilingual output in hours</li>
+                </ul>
+            </div>
+            <div class="slide-number">4 / 15</div>
+        </div>
+
+        <!-- Slide 5: Clients -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Our Partners & Co-creators</h2>
+                <div class="clients-grid">
+                    <div class="client-box">JioStar</div>
+                    <div class="client-box">Disney</div>
+                    <div class="client-box">Sony</div>
+                    <div class="client-box">TV Tokyo</div>
+                    <div class="client-box">Shochiku</div>
+                    <div class="client-box">NH Studios</div>
+                    <div class="client-box">Bajaj</div>
+                    <div class="client-box">Persistent</div>
+                    <div class="client-box">KPIT</div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 15</div>
+        </div>
+
+        <!-- Slide 6: Strategic IP Portfolio -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Strategic IP Portfolio</h2>
+                <div class="tier-container">
+                    <div class="tier-card">
+                        <h3 style="color: #fff; font-size: 1.8em;">Reliance Animation</h3>
+                        <p style="font-size: 2em; color: #9333ea; font-weight: 900;">500+ Hours</p>
+                        <p style="color: #aaa; margin-top: 10px;">Premium animated content ready for immediate monetization</p>
+                    </div>
+                    <div class="tier-card">
+                        <h3 style="color: #fff; font-size: 1.8em;">Bonobono</h3>
+                        <p style="font-size: 2em; color: #9333ea; font-weight: 900;">Multi-Million $</p>
+                        <p style="color: #aaa; margin-top: 10px;">30+ years of beloved children's content for Indian market</p>
+                    </div>
+                    <div class="tier-card">
+                        <h3 style="color: #fff; font-size: 1.8em;">Kamen Rider</h3>
+                        <p style="font-size: 2em; color: #9333ea; font-weight: 900;">Multi-Million $</p>
+                        <p style="color: #aaa; margin-top: 10px;">Superhero franchise with merchandising & gaming potential</p>
+                    </div>
+                </div>
+                <div style="margin-top: 40px; padding: 30px; background: rgba(147, 51, 234, 0.1); border-radius: 20px;">
+                    <p style="font-size: 1.5em;">
+                        <span style="color: #9333ea; font-weight: 700;">2000+ hours</span> in active pipeline • 
+                        <span style="color: #9333ea; font-weight: 700;">Exclusive Japan-India corridor</span> • 
+                        <span style="color: #9333ea; font-weight: 700;">50+ years</span> of untapped content
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">6 / 15</div>
+        </div>
+
+        <!-- Slide 7: Strategic Flywheel -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Strategic Flywheel</h2>
+                <div class="tier-container">
+                    <div class="tier-card">
+                        <div class="tier-number">1</div>
+                        <h4 class="tier-title">Gap Identification</h4>
+                        <p style="color: #aaa;">Identifying untapped opportunities in media & content industry</p>
+                    </div>
+                    <div class="tier-card">
+                        <div class="tier-number">2</div>
+                        <h4 class="tier-title">Innovative Solutions</h4>
+                        <p style="color: #aaa;">Partnering to create groundbreaking content strategies</p>
+                    </div>
+                    <div class="tier-card">
+                        <div class="tier-number">3</div>
+                        <h4 class="tier-title">Long-term Value</h4>
+                        <p style="color: #aaa;">Building sustainable revenue from identified opportunities</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 15</div>
+        </div>
+
+        <!-- Slide 8: Monetization Tier 1 -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Monetization Layer 1</h2>
+                <h3>Fast Cash - YouTube & Digital</h3>
+                <ul class="bullet-list">
+                    <li>Zero cost dubbing for creators</li>
+                    <li>30-60% revenue share model</li>
+                    <li>50+ channels ready to sign</li>
+                    <li>₹10-15 per thousand views</li>
+                    <li>Immediate cash flow generation</li>
+                </ul>
+            </div>
+            <div class="slide-number">8 / 15</div>
+        </div>
+
+        <!-- Slide 9: Monetization Tier 2 -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Monetization Layer 2</h2>
+                <h3>Premium OTT & Theatrical</h3>
+                <ul class="bullet-list">
+                    <li>Direct deals with Netflix, Prime, Disney+</li>
+                    <li>14 Indian languages coverage</li>
+                    <li>Japan & Southeast Asia expansion</li>
+                    <li>5-8x returns in first year</li>
+                    <li>Strong Japanese network advantage</li>
+                </ul>
+            </div>
+            <div class="slide-number">9 / 15</div>
+        </div>
+
+        <!-- Slide 10: Monetization Tier 3 -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Monetization Layer 3</h2>
+                <h3>Beyond Content - Ecosystem Play</h3>
+                <ul class="bullet-list">
+                    <li>Merchandising opportunities</li>
+                    <li>Gaming partnerships</li>
+                    <li>Live events & experiences</li>
+                    <li>Very high revenue potential</li>
+                    <li>Building 10,000+ hour content library</li>
+                </ul>
+            </div>
+            <div class="slide-number">10 / 15</div>
+        </div>
+
+        <!-- Slide 11: Unit Economics -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Unit Economics Evolution</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Cost per Hour</th>
+                                <th>Revenue per Hour</th>
+                                <th>Margin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Traditional Dubbing</td>
+                                <td>₹18,000</td>
+                                <td>₹25,000</td>
+                                <td><span class="margin-badge margin-low">28%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rian Recipe™</td>
+                                <td>₹10,000</td>
+                                <td>₹20,000</td>
+                                <td><span class="margin-badge margin-medium">50%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Our Content</td>
+                                <td>₹10,000</td>
+                                <td>₹1,00,000+</td>
+                                <td><span class="margin-badge margin-high">90%+</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 20px; color: #888; font-size: 1em;">
+                        Note: Numbers are indicative and based on standard dubbing, not premium OTT or theatrical grade.
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">11 / 15</div>
+        </div>
+
+        <!-- Slide 12: Path to Scale -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Path to 10,000 Minutes/Day</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Now</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">500 minutes/day</div>
+                            <div class="timeline-desc">25 languages supported • Building foundation</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Year 1</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">5,000 minutes/day</div>
+                            <div class="timeline-desc">
+                                2,000 minutes partnered/owned content<br>
+                                3,000 minutes transactional<br>
+                                6 regional + 4 international languages
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">Year 2</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">10,000 minutes/day</div>
+                            <div class="timeline-desc">
+                                50+ vendor partnerships<br>
+                                20 big media accounts<br>
+                                15+ languages coverage
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12 / 15</div>
+        </div>
+
+        <!-- Slide 13: Resource Allocation -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Strategic Resource Allocation</h2>
+                <div class="allocation-grid">
+                    <div class="allocation-card">
+                        <div class="allocation-percentage">60%</div>
+                        <div class="allocation-label">Content Acquisition</div>
+                        <div class="allocation-desc">Building IP portfolio & partnerships</div>
+                    </div>
+                    <div class="allocation-card">
+                        <div class="allocation-percentage">25%</div>
+                        <div class="allocation-label">Technology Development</div>
+                        <div class="allocation-desc">AI models & infrastructure</div>
+                    </div>
+                    <div class="allocation-card">
+                        <div class="allocation-percentage">15%</div>
+                        <div class="allocation-label">Market Expansion</div>
+                        <div class="allocation-desc">Geographic & vertical growth</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">13 / 15</div>
+        </div>
+
+        <!-- Slide 14: Why Rian Wins -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h2>Why Rian Wins</h2>
+                <ul class="bullet-list">
+                    <li>500 million Indians consuming regional content</li>
+                    <li>AI dubbing costs dropped 80% in 18 months</li>
+                    <li>50+ OTT platforms desperate for differentiation</li>
+                    <li>Only 10% of global content available in Indian languages</li>
+                    <li>Exclusive Japanese content partnerships</li>
+                    <li>Merchandising & gaming opportunities worth millions</li>
+                    <li>400M new internet users prefer native languages</li>
+                    <li>10x views for dubbed vs subtitled content</li>
+                </ul>
+                <div class="metric-grid" style="margin-top: 40px;">
+                    <div class="metric-card">
+                        <div class="metric-number">5 Years</div>
+                        <div class="metric-label">Industry Trust</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">3 IPs</div>
+                        <div class="metric-label">Already Secured</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">10x</div>
+                        <div class="metric-label">Market Opportunity</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">14 / 15</div>
+        </div>
+
+        <!-- Slide 15: Closing -->
+        <div class="slide">
+            <div class="logo">RIAN</div>
+            <div class="slide-content">
+                <h1 style="font-size: 4em;">Making Every Story Universal</h1>
+                <p class="subtitle" style="margin-top: 40px; font-size: 1.8em;">
+                    Join us in building the future of global content localization
+                </p>
+                <div style="margin-top: 60px;">
+                    <p style="font-size: 1.5em; color: #aaa;">
+                        Website: rian.io
+                    </p>
+                </div>
+            </div>
+            <div class="slide-number">15 / 15</div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        <button class="nav-btn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Update progress bar
+            progressBar.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+            
+            // Update button states
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            if (direction === 1 && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (direction === -1 && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'Escape' && document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1); // Swipe left, go to next slide
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1); // Swipe right, go to previous slide
+            }
+        }
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
